@@ -27,5 +27,14 @@ class RetrieverService:
     def retrieve_context(self, question, top_k=4):
 
         result = self.retrieve(question, top_k)
+        documents = result.get("documents")
 
-        return "\n\n".join(result["documents"][0])
+        if not documents:
+            return ""
+
+        matches = documents[0] if isinstance(documents[0], list) else documents
+        return "\n\n".join(
+            document
+            for document in matches
+            if isinstance(document, str) and document
+        )
